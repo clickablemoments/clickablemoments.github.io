@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Tiwari — Click·able Moments | Mobile Photography Portfolio</title>
+  <meta name="description" content="Inside the world of Aman Tiwari (@click_able_moments) — cinematic mobile photography captured on Xiaomi 14 & Redmi Note 8 Pro across Mumbai, Palghar, Chinchani Beach, and Vrindavan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="loading">
+  <!-- Analog Film Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <!-- Ambient Cursor Spotlight -->
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+  <!-- Custom Aperture Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Cinematic Shutter Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-mark">
+        <span class="aperture-icon"></span>
+        <span>CLICK·ABLE MOMENTS</span>
+      </div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+      <div class="preloader-meta">
+        <span>LOADING DARKROOM</span>
+        <span id="preloaderCount">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <a href="#hero" class="brand" data-cursor="HOME">
+      <span class="brand-dot"></span>
+      <span class="brand-text">AMAN TIWARI</span>
+      <span class="brand-handle">@click_able_moments</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#archive" class="nav-link" data-cursor="EXPLORE">Archive</a>
+      <a href="#ethos" class="nav-link" data-cursor="GEAR">Gear &amp; Story</a>
+      <a href="#about" class="nav-link" data-cursor="CONNECT">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="studio-btn" id="openStudioBtn" type="button" data-cursor="SWAP">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span>Swap Photos</span>
+      </button>
+      <a class="ig-pill" href="https://www.instagram.com/click_able_moments/" target="_blank" rel="noopener noreferrer" data-cursor="IG">
+        <span>Instagram ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-media-layer" id="heroMediaLayer">
+        <img
+          src="assets/photos/bs_112.jpg"
+          alt="Golden beach sunset framed by palms and lone photographer"
+          class="hero-bg-img active"
+          id="heroBgImg"
+        />
+        <img
+          src="assets/photos/bs_155.jpg"
+          alt="Towering dark monsoon storm looming over a green playing field"
+          class="hero-bg-img"
+          id="heroBgImgAlt"
+        />
+        <div class="hero-vignette"></div>
+        <div class="hero-gradient-bottom"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal-up">
+          <span class="eyebrow-line"></span>
+          <span>MOBILE PHOTOGRAPHER · PINDLE AMBASSADOR · INDIA</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-title-line reveal-up">I Explore.</span>
+          <span class="hero-title-line italic reveal-up">I Capture.</span>
+          <span class="hero-title-line reveal-up">I Share.</span>
+        </h1>
+
+        <div class="hero-sub-row reveal-up">
+          <p class="hero-description">
+            Inside the world of <strong>Aman Tiwari</strong> — finding cinema, solitude, monsoon mist, and fleeting light through nothing more than a pocket lens.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#archive" class="btn-primary" data-cursor="ENTER">
+              <span>Explore Archive</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <button type="button" class="btn-ghost" id="heroFilmstripBtn" data-cursor="REEL">
+              <span>Filmstrip Reel</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Hero Telemetry Bar -->
+      <div class="hero-hud">
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <span class="hud-value">393+</span>
+            <span class="hud-label">Published Frames</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-stat">
+            <span class="hud-value">1.3K+</span>
+            <span class="hud-label">Community</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-stat">
+            <span class="hud-value" id="heroActiveShot">Chasing the Horizon · Coast</span>
+            <span class="hud-label" id="heroActiveGear">Best Shot Archive · 158 Unique Frames</span>
+          </div>
+        </div>
+
+        <div class="hero-slide-controls">
+          <button class="slide-dot active" data-slide="0" aria-label="Show Chasing the Horizon"></button>
+          <button class="slide-dot" data-slide="1" aria-label="Show Calm Before Thunder"></button>
+          <span class="scroll-cue">SCROLL ↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Highlights Strip -->
+    <section class="highlights-strip" aria-label="Instagram story highlights">
+      <div class="container">
+        <div class="highlights-header">
+          <span class="mono-label">CURATED HIGHLIGHTS</span>
+          <span class="mono-dim">Inspired by @click_able_moments</span>
+        </div>
+        <div class="highlights-track" id="highlightsTrack">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Archive Live Notice Banner -->
+    <div class="preview-banner" id="previewBanner">
+      <div class="container preview-banner-inner">
+        <div class="preview-banner-text">
+          <span class="pulse-dot"></span>
+          <span><strong>Best Shot Archive Live (158 Unique Photos):</strong> Loaded directly from your hand-picked <code>Best Shot</code> folder — 2 visual duplicates automatically removed. Click any frame to inspect full-screen &amp; zoom in.</span>
+        </div>
+        <button type="button" class="banner-action" id="bannerSwapBtn">Manage photos →</button>
+      </div>
+    </div>
+
+    <!-- Archive Gallery Section -->
+    <section class="archive-section" id="archive">
+      <div class="container">
+        <div class="archive-head">
+          <div>
+            <span class="mono-label">01 — SELECTED WORKS</span>
+            <h2 class="section-title">The <em>Contact</em> Archive</h2>
+          </div>
+
+          <div class="archive-controls">
+            <div class="view-switcher" role="tablist" aria-label="Gallery layout mode">
+              <button class="view-btn active" data-view="editorial" role="tab" aria-selected="true" data-cursor="VIEW">Editorial</button>
+              <button class="view-btn" data-view="grid" role="tab" aria-selected="false" data-cursor="GRID">Contact</button>
+              <button class="view-btn" data-view="filmstrip" role="tab" aria-selected="false" data-cursor="REEL">Filmstrip</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar">
+          <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter photos by theme">
+            <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Works</button>
+            <button class="filter-pill" data-filter="atmosphere" role="tab" aria-selected="false">Atmosphere &amp; Sky</button>
+            <button class="filter-pill" data-filter="nature" role="tab" aria-selected="false">Monsoon &amp; Nature</button>
+            <button class="filter-pill" data-filter="street" role="tab" aria-selected="false">Street &amp; Lines</button>
+            <button class="filter-pill" data-filter="portraits" role="tab" aria-selected="false">Portraits &amp; Culture</button>
+            <button class="filter-pill" data-filter="conceptual" role="tab" aria-selected="false">Conceptual</button>
+          </div>
+          <span class="filter-count" id="filterCount">SHOWING 158 / 158</span>
+        </div>
+
+        <!-- Editorial & Grid Container -->
+        <div class="gallery-container view-editorial" id="galleryContainer">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Horizontal Filmstrip Container -->
+        <div class="filmstrip-wrapper" id="filmstripWrapper" hidden>
+          <div class="filmstrip-controls">
+            <span class="mono-dim">DRAG OR SCROLL HORIZONTALLY · CLICK ANY FRAME TO INSPECT</span>
+            <div class="filmstrip-arrows">
+              <button type="button" class="circle-btn" id="stripPrev" aria-label="Scroll filmstrip left">←</button>
+              <button type="button" class="circle-btn" id="stripNext" aria-label="Scroll filmstrip right">→</button>
+            </div>
+          </div>
+          <div class="filmstrip-sprockets" aria-hidden="true"></div>
+          <div class="filmstrip-track" id="filmstripTrack">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+          <div class="filmstrip-sprockets" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gear & Ethos Section -->
+    <section class="ethos-section" id="ethos">
+      <div class="container">
+        <div class="ethos-grid">
+          <div class="ethos-left">
+            <span class="mono-label">02 — THE POCKET CAMERA ETHOS</span>
+            <h2 class="section-title">No heavy glass.<br /><em>Just timing, light &amp; stillness.</em></h2>
+            <p class="ethos-copy">
+              Every frame in this archive proves that the best camera isn't defined by sensor size — it's defined by being present when the lightning forks, when morning mist folds across Palghar's ridges, or when sunlight cuts a Mumbai footbridge in half.
+            </p>
+
+            <div class="badge-row">
+              <div class="recognition-badge">
+                <span class="badge-kicker">AMBASSADOR</span>
+                <span class="badge-title">Pindle India · @pindle.india</span>
+              </div>
+              <div class="recognition-badge">
+                <span class="badge-kicker">RECOGNITION</span>
+                <span class="badge-title">BOI Recognized Creator</span>
+              </div>
+              <div class="recognition-badge">
+                <span class="badge-kicker">CONTEST</span>
+                <span class="badge-title">Xiaomi Imagery Awards 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ethos-right">
+            <div class="gear-card">
+              <div class="gear-card-top">
+                <span class="mono-label">PRIMARY CAMERA · 2024 — PRESENT</span>
+                <span class="gear-index">01</span>
+              </div>
+              <h3 class="gear-name">Xiaomi 14</h3>
+              <p class="gear-desc">Leica-tuned mobile optics powering recent monsoon landscapes, Mumbai street geometry, Vrindavan's Braj Holi, and minimalist storytelling.</p>
+              <div class="gear-tags">
+                <span>#ShotOnXiaomi14</span>
+                <span>Street &amp; Landscape</span>
+                <span>RAW + Lightroom</span>
+              </div>
+            </div>
+
+            <div class="gear-card">
+              <div class="gear-card-top">
+                <span class="mono-label">ORIGIN CAMERA · 2019 — 2023</span>
+                <span class="gear-index">02</span>
+              </div>
+              <h3 class="gear-name">Redmi Note 8 Pro</h3>
+              <p class="gear-desc">The pocket workhorse behind signature storm lightning long-exposures and the iconic golden-hour fishing boat at Chinchani Beach.</p>
+              <div class="gear-tags">
+                <span>#RedmiNote8Pro</span>
+                <span>Long Exposure</span>
+                <span>Golden Hour</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poetic Quote Break -->
+    <section class="quote-section">
+      <div class="container quote-inner">
+        <span class="mono-dim">FIELD NOTE · CHINCHANI BEACH</span>
+        <blockquote class="poetic-quote">
+          “Sometimes the path less traveled holds the most <em>beautiful</em> stories.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- About & Contact Footer -->
+    <footer class="site-footer" id="about">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-col-bio">
+            <span class="mono-label">03 — INSIDE MY WORLD</span>
+            <h2 class="footer-heading">Let’s create something <em>unforgettable.</em></h2>
+            <p class="footer-bio">
+              Available for smartphone photography showcases, travel &amp; brand storytelling, creative collaborations, and fine-art print inquiries.
+            </p>
+            <div class="footer-actions">
+              <a href="https://www.instagram.com/click_able_moments/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-cursor="DM">
+                <span>Message on Instagram ↗</span>
+              </a>
+              <button type="button" class="btn-ghost" id="copyHandleBtn" data-cursor="COPY">
+                <span id="copyHandleLabel">Copy @click_able_moments</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="footer-col-links">
+            <div class="link-group">
+              <span class="mono-dim">CHANNELS</span>
+              <a href="https://www.instagram.com/click_able_moments/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://www.threads.com/@click_able_moments" target="_blank" rel="noopener noreferrer">Threads</a>
+              <a href="https://www.instagram.com/pindle.india/" target="_blank" rel="noopener noreferrer">Pindle India</a>
+            </div>
+            <div class="link-group">
+              <span class="mono-dim">LOCATIONS</span>
+              <span>Mumbai, Maharashtra</span>
+              <span>Palghar &amp; Chinchani</span>
+              <span>Vrindavan &amp; Beyond</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-wordmark" aria-hidden="true">
+          <span>CLICK·ABLE</span>
+          <em>MOMENTS</em>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Aman Tiwari · @click_able_moments</span>
+          <span>Mobile Photography Portfolio · Built for Original High-Res Showcase</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Darkroom Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo detail viewer" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <div class="lightbox-counter">
+          <span id="lbIndex">01</span>
+          <span class="mono-dim">/</span>
+          <span id="lbTotal" class="mono-dim">158</span>
+          <span class="lb-divider"></span>
+          <span id="lbCategory" class="mono-label">ATMOSPHERE</span>
+        </div>
+        <div class="lightbox-tools">
+          <button type="button" class="tool-btn" id="lbZoomBtn" title="Toggle zoom (Z)">
+            <span id="lbZoomText">Zoom +</span>
+          </button>
+          <button type="button" class="tool-btn" id="lbCloseBtn" aria-label="Close viewer (Esc)">
+            <span>Close ✕</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-body">
+        <button type="button" class="lb-nav prev" id="lbPrevBtn" aria-label="Previous photo">←</button>
+
+        <div class="lb-stage" id="lbStage">
+          <img id="lbImage" src="" alt="" />
+        </div>
+
+        <aside class="lb-panel">
+          <div class="lb-panel-inner">
+            <span class="mono-dim" id="lbDate">NOV 30, 2019</span>
+            <h3 class="lb-title" id="lbTitle">Sunset of Dissolution</h3>
+            <p class="lb-caption" id="lbCaption"></p>
+
+            <div class="lb-palette-wrap">
+              <span class="mono-dim">SIGNATURE GRADING PALETTE</span>
+              <div class="lb-palette" id="lbPalette"></div>
+            </div>
+
+            <div class="lb-meta-grid">
+              <div>
+                <span class="mono-dim">DEVICE</span>
+                <strong id="lbDevice">Redmi Note 8 Pro</strong>
+              </div>
+              <div>
+                <span class="mono-dim">LOCATION</span>
+                <strong id="lbLocation">Chinchani Beach</strong>
+              </div>
+            </div>
+
+            <div class="lb-tags" id="lbTags"></div>
+
+            <div class="lb-actions">
+              <a id="lbIgLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary lb-ig-btn">
+                <span>View Original Post ↗</span>
+              </a>
+              <label class="btn-ghost lb-replace-label" for="lbReplaceInput">
+                <span>Replace Image</span>
+                <input type="file" id="lbReplaceInput" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <button type="button" class="lb-nav next" id="lbNextBtn" aria-label="Next photo">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Studio Photo Swapper Drawer -->
+  <div class="studio-drawer" id="studioDrawer" role="dialog" aria-modal="true" aria-label="Replace preview photos with your Instagram originals" hidden>
+    <div class="studio-backdrop" id="studioBackdrop"></div>
+    <div class="studio-panel">
+      <div class="studio-header">
+        <div>
+          <span class="mono-label">STUDIO MODE</span>
+          <h3>Swap in your real Instagram photos</h3>
+          <p class="studio-sub">
+            Preview your actual high-res shots right inside this portfolio instantly. To make them permanent, drop the matching filenames into <code>assets/photos/</code>.
+          </p>
+        </div>
+        <button type="button" class="tool-btn" id="closeStudioBtn">Close ✕</button>
+      </div>
+
+      <div class="studio-list" id="studioList">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <div class="studio-footer">
+        <button type="button" class="btn-ghost" id="resetSwapsBtn">Reset to Preview Set</button>
+        <span class="mono-dim">Instant browser preview · No uploads leave your device</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="photos-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
