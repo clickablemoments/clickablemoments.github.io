@@ -63,18 +63,11 @@
     <!-- Hero Section -->
     <section class="hero" id="hero">
       <div class="hero-media-layer" id="heroMediaLayer">
-        <img
-          src="assets/photos/bs_112.jpg"
-          alt="Golden beach sunset framed by palms and lone photographer"
-          class="hero-bg-img active"
-          id="heroBgImg"
-        />
-        <img
-          src="assets/photos/bs_155.jpg"
-          alt="Towering dark monsoon storm looming over a green playing field"
-          class="hero-bg-img"
-          id="heroBgImgAlt"
-        />
+        <img src="assets/photos/bs_112.jpg" alt="Chasing the Horizon — Golden beach sunset framed by palms" class="hero-bg-img active" data-slide-img="0" />
+        <img src="assets/photos/bs_155.jpg" alt="Calm Before Thunder — Towering monsoon storm over a green field" class="hero-bg-img" data-slide-img="1" />
+        <img src="assets/photos/bs_154.jpg" alt="Electric Rainbow — Copper storm rainbow behind powerlines" class="hero-bg-img" data-slide-img="2" />
+        <img src="assets/photos/bs_097.jpg" alt="Harbor of Gold — Fishing boats on golden water at sunset" class="hero-bg-img" data-slide-img="3" />
+        <img src="assets/photos/bs_098.jpg" alt="Twilight Carnival — Neon Ferris wheel against a dusk sky" class="hero-bg-img" data-slide-img="4" />
         <div class="hero-vignette"></div>
         <div class="hero-gradient-bottom"></div>
       </div>
@@ -133,6 +126,9 @@
         <div class="hero-slide-controls">
           <button class="slide-dot active" data-slide="0" aria-label="Show Chasing the Horizon"></button>
           <button class="slide-dot" data-slide="1" aria-label="Show Calm Before Thunder"></button>
+          <button class="slide-dot" data-slide="2" aria-label="Show Electric Rainbow"></button>
+          <button class="slide-dot" data-slide="3" aria-label="Show Harbor of Gold"></button>
+          <button class="slide-dot" data-slide="4" aria-label="Show Twilight Carnival"></button>
           <span class="scroll-cue">SCROLL ↓</span>
         </div>
       </div>
@@ -182,19 +178,27 @@
         <!-- Category Filters -->
         <div class="filter-bar">
           <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter photos by theme">
-            <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Works</button>
+            <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">Featured</button>
             <button class="filter-pill" data-filter="atmosphere" role="tab" aria-selected="false">Atmosphere &amp; Sky</button>
             <button class="filter-pill" data-filter="nature" role="tab" aria-selected="false">Monsoon &amp; Nature</button>
             <button class="filter-pill" data-filter="street" role="tab" aria-selected="false">Street &amp; Lines</button>
             <button class="filter-pill" data-filter="portraits" role="tab" aria-selected="false">Portraits &amp; Culture</button>
             <button class="filter-pill" data-filter="conceptual" role="tab" aria-selected="false">Conceptual</button>
           </div>
-          <span class="filter-count" id="filterCount">SHOWING 158 / 158</span>
+          <span class="filter-count" id="filterCount">SHOWING 10 / 158</span>
         </div>
 
         <!-- Editorial & Grid Container -->
         <div class="gallery-container view-editorial" id="galleryContainer">
           <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Load More Pagination -->
+        <div class="load-more-wrap" id="loadMoreWrap" hidden>
+          <button type="button" class="btn-ghost" id="loadMoreBtn" data-cursor="MORE">
+            <span id="loadMoreText">View More Photos</span>
+          </button>
+          <span class="mono-dim" id="loadMoreMeta"></span>
         </div>
 
         <!-- Horizontal Filmstrip Container -->
