@@ -8,8 +8,11 @@ const HERO_PRIMARY = window.BEST_SHOT_HERO?.primary || "assets/photos/bs_112.jpg
 const HERO_SECONDARY = window.BEST_SHOT_HERO?.secondary || "assets/photos/bs_155.jpg";
 
 const HERO_SLIDES = [
-  { title: "Chasing the Horizon · Coast", gear: "Best Shot Archive · 158 Unique Frames" },
-  { title: "Calm Before Thunder · Field", gear: "Shot on Xiaomi 14 · Lightroom" }
+  { title: "Chasing the Horizon · Coast", gear: "Best Shot Archive · Frame 01 / 05" },
+  { title: "Calm Before Thunder · Field", gear: "Shot on Xiaomi 14 · Frame 02 / 05" },
+  { title: "Electric Rainbow · Storm Sky", gear: "Shot on Xiaomi 14 · Frame 03 / 05" },
+  { title: "Harbor of Gold · Konkan", gear: "Shot on Xiaomi 14 · Frame 04 / 05" },
+  { title: "Twilight Carnival · Dusk", gear: "Shot on Xiaomi 14 · Frame 05 / 05" }
 ];
 
 // State
@@ -18,6 +21,8 @@ let activeFilter = "all";
 let activeView = "editorial";
 let currentLightboxIdx = 0;
 let heroSlide = 0;
+let heroTimer = null;
+let visibleLimit = 10;
 let toastTimer = null;
 
 // Elements
@@ -120,15 +125,13 @@ function initScrollEffects() {
   }, { passive: true });
 }
 
-/* ---------- Hero Slide Rotation ---------- */
+/* ---------- Hero Slide Rotation (5 Slides) ---------- */
 function setHeroSlide(idx) {
   heroSlide = idx;
-  const img0 = document.getElementById("heroBgImg");
-  const img1 = document.getElementById("heroBgImgAlt");
+  const imgs = document.querySelectorAll(".hero-bg-img");
   const activeShot = document.getElementById("heroActiveShot");
   const activeGear = document.getElementById("heroActiveGear");
-  img0.classList.toggle("active", idx === 0);
-  img1.classList.toggle("active", idx === 1);
+  imgs.forEach((img, i) => img.classList.toggle("active", i === idx));
   activeShot.textContent = HERO_SLIDES[idx].title;
   activeGear.textContent = HERO_SLIDES[idx].gear;
   document.querySelectorAll(".slide-dot").forEach((d, i) => {
@@ -136,11 +139,19 @@ function setHeroSlide(idx) {
   });
 }
 
+function resetHeroTimer() {
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => setHeroSlide((heroSlide + 1) % HERO_SLIDES.length), 5500);
+}
+
 function initHeroSlides() {
   document.querySelectorAll(".slide-dot").forEach((dot) => {
-    dot.addEventListener("click", () => setHeroSlide(Number(dot.dataset.slide)));
+    dot.addEventListener("click", () => {
+      setHeroSlide(Number(dot.dataset.slide));
+      resetHeroTimer();
+    });
   });
-  setInterval(() => setHeroSlide((heroSlide + 1) % HERO_SLIDES.length), 6500);
+  resetHeroTimer();
 }
 
 /* ---------- Highlights ---------- */
@@ -190,8 +201,26 @@ const cardObserver = new IntersectionObserver(
 );
 
 function renderGallery() {
-  const list = getFilteredPhotos();
-  filterCount.textContent = `SHOWING ${String(list.length).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+  const fullList = getFilteredPhotos();
+  const displayList = activeView === "filmstrip" ? fullList.slice(0, Math.max(visibleLimit, 12)) : fullList.slice(0, visibleLimit);
+  const remaining = Math.max(0, fullList.length - displayList.length);
+
+  filterCount.textContent =
+    activeFilter === "all"
+      ? `SHOWING ${String(displayList.length).padStart(2, "0")} / ${String(fullList.length).padStart(2, "0")}`
+      : `SHOWING ${String(displayList.length).padStart(2, "0")} OF ${String(fullList.length).padStart(2, "0")} IN CATEGORY`;
+
+  const loadMoreWrap = document.getElementById("loadMoreWrap");
+  const loadMoreText = document.getElementById("loadMoreText");
+  const loadMoreMeta = document.getElementById("loadMoreMeta");
+  if (loadMoreWrap) {
+    loadMoreWrap.hidden = activeView === "filmstrip" || remaining === 0;
+    if (remaining > 0) {
+      const nextBatch = Math.min(12, remaining);
+      loadMoreText.textContent = `View More Photos (+${nextBatch})`;
+      loadMoreMeta.textContent = `${remaining} MORE IN ${activeFilter === "all" ? "FULL ARCHIVE" : "THIS CATEGORY"}`;
+    }
+  }
 
   // Toggle view containers
   const isFilm = activeView === "filmstrip";
@@ -200,7 +229,7 @@ function renderGallery() {
   galleryContainer.className = `gallery-container view-${activeView === "grid" ? "grid" : "editorial"}`;
 
   if (!isFilm) {
-    galleryContainer.innerHTML = list
+    galleryContainer.innerHTML = displayList
       .map(
         (p) => `
         <article class="photo-card" data-id="${p.id}" data-cursor="VIEW" role="button" tabindex="0" aria-label="View ${p.title} — ${p.location}">
@@ -227,7 +256,7 @@ function renderGallery() {
       .join("");
 
     galleryContainer.querySelectorAll(".photo-card").forEach((card, i) => {
-      card.style.transitionDelay = `${Math.min(i * 60, 260)}ms`;
+      card.style.transitionDelay = `${Math.min(i * 55, 240)}ms`;
       cardObserver.observe(card);
       card.addEventListener("click", () => openLightboxById(card.dataset.id));
       card.addEventListener("keydown", (e) => {
@@ -238,7 +267,7 @@ function renderGallery() {
       });
     });
   } else {
-    filmstripTrack.innerHTML = list
+    filmstripTrack.innerHTML = displayList
       .map(
         (p) => `
         <article class="filmstrip-card" data-id="${p.id}" data-cursor="INSPECT" role="button" tabindex="0" aria-label="Inspect ${p.title} — ${p.location}">
@@ -275,8 +304,25 @@ function renderGallery() {
   }
 }
 
+function updateFilterCounts() {
+  const labels = {
+    all: "Featured",
+    atmosphere: "Atmosphere & Sky",
+    nature: "Monsoon & Nature",
+    street: "Street & Lines",
+    portraits: "Portraits & Culture",
+    conceptual: "Conceptual"
+  };
+  document.querySelectorAll(".filter-pill").forEach((pill) => {
+    const f = pill.dataset.filter;
+    const count = f === "all" ? 10 : photos.filter((p) => p.category === f).length;
+    pill.textContent = `${labels[f]} (${count})`;
+  });
+}
+
 function applyFilter(filter) {
   activeFilter = filter;
+  visibleLimit = filter === "all" ? 10 : 12;
   document.querySelectorAll(".filter-pill").forEach((pill) => {
     const isActive = pill.dataset.filter === filter;
     pill.classList.toggle("active", isActive);
@@ -356,6 +402,14 @@ function initEvents() {
     btn.addEventListener("click", () => applyView(btn.dataset.view));
   });
 
+  const loadMoreBtn = document.getElementById("loadMoreBtn");
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", () => {
+      visibleLimit += 12;
+      renderGallery();
+    });
+  }
+
   document.getElementById("heroFilmstripBtn").addEventListener("click", () => {
     applyView("filmstrip");
     document.getElementById("archive").scrollIntoView({ behavior: "smooth" });
@@ -413,6 +467,7 @@ function initEvents() {
 
 /* ---------- Boot ---------- */
 renderHighlights();
+updateFilterCounts();
 renderGallery();
 initCursor();
 initScrollEffects();
