@@ -838,6 +838,14 @@ code {
   color: var(--text-muted);
 }
 
+.load-more-wrap {
+  margin-top: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
 /* Gallery Card Base */
 .photo-card {
   position: relative;
