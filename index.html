@@ -53,14 +53,6 @@
     </nav>
 
     <div class="header-actions">
-      <button class="studio-btn" id="openStudioBtn" type="button" data-cursor="SWAP">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="17 8 12 3 7 8"></polyline>
-          <line x1="12" y1="3" x2="12" y2="15"></line>
-        </svg>
-        <span>Swap Photos</span>
-      </button>
       <a class="ig-pill" href="https://www.instagram.com/click_able_moments/" target="_blank" rel="noopener noreferrer" data-cursor="IG">
         <span>Instagram ↗</span>
       </a>
@@ -164,9 +156,8 @@
       <div class="container preview-banner-inner">
         <div class="preview-banner-text">
           <span class="pulse-dot"></span>
-          <span><strong>Best Shot Archive Live (158 Unique Photos):</strong> Loaded directly from your hand-picked <code>Best Shot</code> folder — 2 visual duplicates automatically removed. Click any frame to inspect full-screen &amp; zoom in.</span>
+          <span><strong>Best Shot Archive · 158 Curated Frames:</strong> Captured on mobile across India by Aman Tiwari (<code>@click_able_moments</code>). Click any photograph to inspect full-screen &amp; zoom in.</span>
         </div>
-        <button type="button" class="banner-action" id="bannerSwapBtn">Manage photos →</button>
       </div>
     </div>
 
@@ -398,43 +389,13 @@
 
             <div class="lb-actions">
               <a id="lbIgLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary lb-ig-btn">
-                <span>View Original Post ↗</span>
+                <span>View on Instagram ↗</span>
               </a>
-              <label class="btn-ghost lb-replace-label" for="lbReplaceInput">
-                <span>Replace Image</span>
-                <input type="file" id="lbReplaceInput" accept="image/*" hidden />
-              </label>
             </div>
           </div>
         </aside>
 
         <button type="button" class="lb-nav next" id="lbNextBtn" aria-label="Next photo">→</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Studio Photo Swapper Drawer -->
-  <div class="studio-drawer" id="studioDrawer" role="dialog" aria-modal="true" aria-label="Replace preview photos with your Instagram originals" hidden>
-    <div class="studio-backdrop" id="studioBackdrop"></div>
-    <div class="studio-panel">
-      <div class="studio-header">
-        <div>
-          <span class="mono-label">STUDIO MODE</span>
-          <h3>Swap in your real Instagram photos</h3>
-          <p class="studio-sub">
-            Preview your actual high-res shots right inside this portfolio instantly. To make them permanent, drop the matching filenames into <code>assets/photos/</code>.
-          </p>
-        </div>
-        <button type="button" class="tool-btn" id="closeStudioBtn">Close ✕</button>
-      </div>
-
-      <div class="studio-list" id="studioList">
-        <!-- Populated dynamically by app.js -->
-      </div>
-
-      <div class="studio-footer">
-        <button type="button" class="btn-ghost" id="resetSwapsBtn">Reset to Preview Set</button>
-        <span class="mono-dim">Instant browser preview · No uploads leave your device</span>
       </div>
     </div>
   </div>
