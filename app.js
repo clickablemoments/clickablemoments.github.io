@@ -14,7 +14,6 @@ const HERO_SLIDES = [
 
 // State
 let photos = DEFAULT_PHOTOS.map((p) => ({ ...p }));
-let customOverrides = {};
 let activeFilter = "all";
 let activeView = "editorial";
 let currentLightboxIdx = 0;
@@ -34,8 +33,6 @@ const filterCount = document.getElementById("filterCount");
 const lightbox = document.getElementById("lightbox");
 const lbStage = document.getElementById("lbStage");
 const lbImage = document.getElementById("lbImage");
-const studioDrawer = document.getElementById("studioDrawer");
-const studioList = document.getElementById("studioList");
 const toast = document.getElementById("toast");
 
 /* ---------- Toast ---------- */
@@ -177,7 +174,7 @@ function getFilteredPhotos() {
 }
 
 function getPhotoSrc(photo) {
-  return customOverrides[photo.id] || photo.file;
+  return photo.file;
 }
 
 const cardObserver = new IntersectionObserver(
@@ -349,61 +346,6 @@ function stepLightbox(dir) {
   updateLightboxContent();
 }
 
-/* ---------- Studio Photo Swapper ---------- */
-function renderStudioList() {
-  studioList.innerHTML = photos
-    .map(
-      (p) => `
-      <div class="studio-row">
-        <img src="${getPhotoSrc(p)}" alt="${p.title}" />
-        <div class="studio-row-meta">
-          <strong>${p.frame} · ${p.title}</strong>
-          <span>Save permanently as ${p.file}</span>
-        </div>
-        <label class="studio-upload-btn">
-          Choose
-          <input type="file" accept="image/*" hidden data-swap-id="${p.id}" />
-        </label>
-      </div>
-    `
-    )
-    .join("");
-
-  studioList.querySelectorAll("input[data-swap-id]").forEach((input) => {
-    input.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      handleSwapImage(input.dataset.swapId, file);
-    });
-  });
-}
-
-function handleSwapImage(id, file) {
-  const url = URL.createObjectURL(file);
-  customOverrides[id] = url;
-  if (id === "storm-road") {
-    document.getElementById("heroBgImg").src = url;
-  }
-  if (id === "storm-field") {
-    document.getElementById("heroBgImgAlt").src = url;
-  }
-  renderGallery();
-  renderStudioList();
-  if (!lightbox.hidden) updateLightboxContent();
-  showToast(`Replaced "${photos.find((p) => p.id === id)?.title}" with your photo`);
-}
-
-function openStudio() {
-  renderStudioList();
-  studioDrawer.hidden = false;
-  document.body.classList.add("modal-open");
-}
-
-function closeStudio() {
-  studioDrawer.hidden = true;
-  document.body.classList.remove("modal-open");
-}
-
 /* ---------- Wire Events ---------- */
 function initEvents() {
   document.querySelectorAll(".filter-pill").forEach((pill) => {
@@ -441,14 +383,6 @@ function initEvents() {
     document.getElementById("lbZoomText").textContent = zoomed ? "Zoom −" : "Zoom +";
   });
 
-  document.getElementById("lbReplaceInput").addEventListener("change", (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const p = getFilteredPhotos()[currentLightboxIdx];
-    if (p) handleSwapImage(p.id, file);
-    e.target.value = "";
-  });
-
   // Keyboard shortcuts
   window.addEventListener("keydown", (e) => {
     if (!lightbox.hidden) {
@@ -459,24 +393,7 @@ function initEvents() {
         const zoomed = lbStage.classList.toggle("zoomed");
         document.getElementById("lbZoomText").textContent = zoomed ? "Zoom −" : "Zoom +";
       }
-    } else if (!studioDrawer.hidden && e.key === "Escape") {
-      closeStudio();
     }
-  });
-
-  // Studio Drawer
-  document.getElementById("openStudioBtn").addEventListener("click", openStudio);
-  document.getElementById("bannerSwapBtn").addEventListener("click", openStudio);
-  document.getElementById("closeStudioBtn").addEventListener("click", closeStudio);
-  document.getElementById("studioBackdrop").addEventListener("click", closeStudio);
-
-  document.getElementById("resetSwapsBtn").addEventListener("click", () => {
-    customOverrides = {};
-    document.getElementById("heroBgImg").src = HERO_PRIMARY;
-    document.getElementById("heroBgImgAlt").src = HERO_SECONDARY;
-    renderGallery();
-    renderStudioList();
-    showToast("Restored Best Shot archive (158 frames)");
   });
 
   // Copy handle
